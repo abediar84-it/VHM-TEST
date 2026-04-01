@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SELECT-SWITCH: Elevating the Standard of Care in TNFi-IR RA</title>
+  <meta name="description" content="Explore head-to-head evidence from the SELECT-SWITCH trial proving the clinical superiority of RINVOQ in achieving rapid remission for TNFi-IR Rheumatoid Arthritis patients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div id="cover-page" class="cover-page">
+    <div class="cover-bg">
+      <div class="cover-particles" id="particles"></div>
+      <div class="cover-gradient-overlay"></div>
+    </div>
+    <div class="cover-content">
+      <div class="cover-badge">
+        <span class="badge-dot"></span>
+        <span>AbbVie Medical Education · 2026</span>
+      </div>
+      <div class="cover-drug-label">RINVOQ<span class="drug-reg">®</span></div>
+      <h1 class="cover-title">
+        <span class="title-select">SELECT-SWITCH</span>
+        <span class="title-colon">:</span>
+      </h1>
+      <p class="cover-subtitle">Elevating the Standard of Care<br>in <strong>TNFi-IR RA</strong></p>
+      <div class="cover-divider"></div>
+      <p class="cover-description">When standard biologics plateau, patients face a clinical crossroads. Explore the head-to-head evidence from the SELECT-SWITCH trial, proving the clinical superiority of RINVOQ in achieving rapid remission and significant pain relief.</p>
+      <div class="cover-features">
+        <div class="cover-feature"><span class="feature-icon">▶</span>AI-Driven Patient Persona Case Study</div>
+        <div class="cover-feature"><span class="feature-icon">◎</span>Head-to-Head Efficacy Data Dashboard</div>
+        <div class="cover-feature"><span class="feature-icon">⬡</span>3D Intracellular MoA Visualization</div>
+      </div>
+      <div class="cover-meta">
+        <div class="cover-meta-item"><span class="meta-number">1</span><span class="meta-label">Lesson</span></div>
+        <div class="cover-meta-divider"></div>
+        <div class="cover-meta-item"><span class="meta-number">~15</span><span class="meta-label">Minutes</span></div>
+        <div class="cover-meta-divider"></div>
+        <div class="cover-meta-item"><span class="meta-number">3</span><span class="meta-label">Knowledge Checks</span></div>
+      </div>
+      <button class="btn-start" id="btn-start" onclick="startCourse()">
+        <span>BEGIN CLINICAL REVIEW</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="cover-author">
+        <div class="author-avatar">HB</div>
+        <div class="author-info">
+          <span class="author-name">Heba Bedair</span>
+          <span class="author-role">Medical Education Author</span>
+        </div>
+      </div>
+    </div>
+    <div class="cover-side-visual">
+      <div class="molecule-ring ring-1"></div>
+      <div class="molecule-ring ring-2"></div>
+      <div class="molecule-ring ring-3"></div>
+      <div class="molecule-core">
+        <div class="core-inner">JAK1</div>
+      </div>
+      <div class="molecule-node node-1">IL-6</div>
+      <div class="molecule-node node-2">TNF-α</div>
+      <div class="molecule-node node-3">IL-17</div>
+      <div class="molecule-node node-4">IL-12</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" class="main-app hidden">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" title="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="sidebar-brand">
+          <span class="brand-rinvoq">RINVOQ</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-sub">Clinical Review</span>
+        </div>
+      </div>
+
+      <div class="sidebar-progress-wrap">
+        <div class="sidebar-progress-label">
+          <span>Course Progress</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="sidebar-progress-track">
+          <div class="sidebar-progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-lessons">
+        <div class="sidebar-section-label">SECTION 1 OF 1</div>
+        <div class="sidebar-lesson active" onclick="scrollToBlock(0)">
+          <div class="lesson-icon">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7h6M7 10h6M7 13h4"/></svg>
+          </div>
+          <div class="lesson-info">
+            <span class="lesson-name">MEET ELENA</span>
+            <span class="lesson-status" id="lesson-status">In Progress</span>
+          </div>
+          <div class="lesson-check" id="lesson-check">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 6-7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-toc">
+        <div class="sidebar-section-label">IN THIS LESSON</div>
+        <button class="toc-item" onclick="scrollToSection('intro')">Patient Profile</button>
+        <button class="toc-item" onclick="scrollToSection('burden')">Clinical Burden</button>
+        <button class="toc-item" onclick="scrollToSection('efficacy')">Efficacy Data</button>
+        <button class="toc-item" onclick="scrollToSection('safety')">Safety Profile</button>
+        <button class="toc-item" onclick="scrollToSection('durability')">Long-Term Control</button>
+        <button class="toc-item" onclick="scrollToSection('quiz')">Knowledge Check</button>
+        <button class="toc-item" onclick="scrollToSection('moa')">Mechanism of Action</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="nav-buttons">
+          <button class="nav-btn prev" disabled>← Previous</button>
+          <button class="nav-btn next" onclick="markComplete()">Complete →</button>
+        </div>
+        <button class="btn-home" onclick="goHome()">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z"/></svg>
+          Course Home
+        </button>
+      </div>
+    </nav>
+
+    <!-- LESSON CONTENT -->
+    <main class="lesson-content" id="lesson-content">
+
+      <!-- LESSON HEADER -->
+      <div class="lesson-header" id="intro">
+        <div class="lesson-header-bg"></div>
+        <div class="lesson-header-content">
+          <div class="lesson-breadcrumb">Section 1 of 1</div>
+          <h1 class="lesson-title">MEET ELENA</h1>
+          <p class="lesson-tagline">A Clinical Case Study in TNFi-IR Rheumatoid Arthritis</p>
+        </div>
+      </div>
+
+      <!-- BLOCK 1: Hero Image -->
+      <div class="block block-hero" data-block="0">
+        <div class="hero-image-container">
+          <div class="hero-img-placeholder">
+            <div class="hero-overlay">
+              <div class="hero-patient-card">
+                <div class="patient-avatar">
+                  <div class="avatar-ring"></div>
+                  <span class="patient-initials">E</span>
+                </div>
+                <div class="patient-quick-info">
+                  <h2>Elena, 55</h2>
+                  <p>TNFi-Inadequate Responder · RA Patient</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 2: Video + patient profile -->
+      <div class="block block-multimedia" data-block="1">
+        <div class="multimedia-layout">
+          <div class="multimedia-video-side">
+            <div class="video-player-wrap">
+              <div class="video-placeholder">
+                <div class="video-thumb-overlay">
+                  <div class="play-btn-large" onclick="toggleVideoPlaceholder(this)">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                  <div class="video-duration">0:26</div>
+                </div>
+                <div class="video-caption-bar">
+                  <span class="caption-icon">CC</span>
+                  <span>Elena's Story</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="multimedia-info-side">
+            <h3 class="info-heading">Patient Profile</h3>
+            <div class="patient-profile-list">
+              <div class="profile-item">
+                <div class="profile-item-icon diagnosis">Dx</div>
+                <div class="profile-item-content">
+                  <strong>Diagnosis</strong>
+                  <span>Moderate-to-severe Rheumatoid Arthritis (10-year history)</span>
+                </div>
+              </div>
+              <div class="profile-item">
+                <div class="profile-item-icon status">Rx</div>
+                <div class="profile-item-content">
+                  <strong>Current Status</strong>
+                  <span>Primary inadequate responder to her first TNFi biologic</span>
+                </div>
+              </div>
+              <div class="profile-item">
+                <div class="profile-item-icon therapy">Bg</div>
+                <div class="profile-item-content">
+                  <strong>Background Therapy</strong>
+                  <span>Stable MTX (15 mg/week)</span>
+                </div>
+              </div>
+              <div class="profile-item alert">
+                <div class="profile-item-icon reality">!</div>
+                <div class="profile-item-content">
+                  <strong>The Reality</strong>
+                  <span>Standard control is failing her daily mobility. Elena needs a definitive switch to achieve true disease control.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 3: Interactive Tabs -->
+      <div class="block block-tabs" data-block="2" id="burden">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="0" onclick="switchTab(this, 0)">Current Burden</button>
+          <button class="tab-btn" data-tab="1" onclick="switchTab(this, 1)">Treatment History</button>
+          <button class="tab-btn" data-tab="2" onclick="switchTab(this, 2)">The SELECT-SWITCH Goal</button>
+        </div>
+        <div class="tabs-content">
+          <div class="tab-panel active" id="tab-0">
+            <div class="tab-panel-inner">
+              <div class="tab-video-side">
+                <div class="video-player-wrap small">
+                  <div class="video-placeholder tab-video">
+                    <div class="play-btn-large small" onclick="toggleVideoPlaceholder(this)">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="video-duration">0:24</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-text-side">
+                <h4 class="tab-quote-label">Elena says:</h4>
+                <blockquote class="tab-quote">
+                  "My disease is still so active. Right now, I have <strong>22 tender joints</strong> and <strong>15 swollen joints</strong>. The pain is a constant, severe <strong>7.4 out of 10</strong>. The morning stiffness is heavy, and basic tasks—like just gripping my steering wheel to drive—have become a daily struggle."
+                </blockquote>
+                <div class="tab-stats-row">
+                  <div class="tab-stat">
+                    <span class="stat-num">22</span>
+                    <span class="stat-label">Tender Joints</span>
+                  </div>
+                  <div class="tab-stat">
+                    <span class="stat-num">15</span>
+                    <span class="stat-label">Swollen Joints</span>
+                  </div>
+                  <div class="tab-stat highlight">
+                    <span class="stat-num">7.4<span class="stat-unit">/10</span></span>
+                    <span class="stat-label">Pain Score</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-1">
+            <div class="tab-panel-inner">
+              <div class="tab-video-side">
+                <div class="video-player-wrap small">
+                  <div class="video-placeholder tab-video">
+                    <div class="play-btn-large small" onclick="toggleVideoPlaceholder(this)">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="video-duration">0:22</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-text-side">
+                <h4 class="tab-quote-label">Elena says:</h4>
+                <blockquote class="tab-quote">
+                  "I've been on my current biologic and MTX for eight months. There was a modest improvement at first, but now I've hit a <strong>treatment plateau</strong>. The flares and the persistent joint pain have come right back. Sequential therapy is failing, and waiting it out isn't working."
+                </blockquote>
+                <div class="tab-timeline">
+                  <div class="timeline-item done"><span class="tl-dot"></span><span>Started current TNFi + MTX</span></div>
+                  <div class="timeline-item partial"><span class="tl-dot"></span><span>Modest initial improvement</span></div>
+                  <div class="timeline-item fail"><span class="tl-dot"></span><span>Treatment plateau reached (8 months)</span></div>
+                  <div class="timeline-item current"><span class="tl-dot pulse"></span><span><strong>Flares returned — needs a switch</strong></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-2">
+            <div class="tab-panel-inner">
+              <div class="tab-video-side">
+                <div class="video-player-wrap small">
+                  <div class="video-placeholder tab-video">
+                    <div class="play-btn-large small" onclick="toggleVideoPlaceholder(this)">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="video-duration">0:24</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-text-side">
+                <h4 class="tab-quote-label">Elena says:</h4>
+                <blockquote class="tab-quote">
+                  "I need more than a minor improvement; my primary target is <strong>true Clinical Remission</strong>, getting my DAS28 CRP score under 2.6. I need a treatment that targets the pain fast and provides deep joint relief. It's time to switch to a therapy with proven, superior outcomes."
+                </blockquote>
+                <div class="goal-target">
+                  <div class="goal-icon">🎯</div>
+                  <div class="goal-text">
+                    <strong>Primary Goal</strong>
+                    <span>Clinical Remission — DAS28-CRP &lt; 2.6</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 4: Impact Statement (dark) -->
+      <div class="block block-impact dark" data-block="3">
+        <div class="impact-inner">
+          <p class="impact-text">For patients like Elena, <strong>waiting on sequential therapy is not an option</strong>.</p>
+          <p class="impact-sub">The <strong>SELECT-SWITCH</strong> trial was designed specifically for this challenging population: patients who have experienced an inadequate response to a TNFi biologic. Let's explore the Head-to-Head evidence.</p>
+        </div>
+      </div>
+
+      <!-- BLOCK 5: Flashcards (Efficacy) -->
+      <div class="block block-flashcards" data-block="4" id="efficacy">
+        <div class="block-label">
+          <span class="block-tag">Efficacy Data</span>
+          <span class="block-source">SELECT-SWITCH Trial · Week 12</span>
+        </div>
+        <h2 class="block-heading">Head-to-Head Superiority</h2>
+        <p class="block-subheading">Click each card to reveal the SELECT-SWITCH results</p>
+        <div class="flashcards-grid">
+          <!-- Card 1 -->
+          <div class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-front-icon">📊</div>
+                <h3>The Primary Goal</h3>
+                <p>Low Disease Activity (LDA)</p>
+                <div class="card-flip-hint">Click to reveal results</div>
+              </div>
+              <div class="flashcard-back">
+                <div class="card-back-label">Superiority Achieved</div>
+                <div class="card-compare">
+                  <div class="compare-drug winner">
+                    <span class="drug-name-sm">RINVOQ + MTX</span>
+                    <span class="drug-pct">43%</span>
+                    <div class="compare-bar" style="width:100%"></div>
+                  </div>
+                  <div class="compare-drug">
+                    <span class="drug-name-sm">Adalimumab + MTX</span>
+                    <span class="drug-pct dim">22%</span>
+                    <div class="compare-bar secondary" style="width:51%"></div>
+                  </div>
+                </div>
+                <p class="card-footnote">DAS28-CRP ≤3.2 at Week 12</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-front-icon">🎯</div>
+                <h3>The Ultimate Target</h3>
+                <p>Clinical Remission</p>
+                <div class="card-flip-hint">Click to reveal results</div>
+              </div>
+              <div class="flashcard-back">
+                <div class="card-back-label">Significantly More Patients</div>
+                <div class="card-compare">
+                  <div class="compare-drug winner">
+                    <span class="drug-name-sm">RINVOQ + MTX</span>
+                    <span class="drug-pct">28%</span>
+                    <div class="compare-bar" style="width:100%"></div>
+                  </div>
+                  <div class="compare-drug">
+                    <span class="drug-name-sm">Adalimumab + MTX</span>
+                    <span class="drug-pct dim">15%</span>
+                    <div class="compare-bar secondary" style="width:54%"></div>
+                  </div>
+                </div>
+                <p class="card-footnote">DAS28-CRP &lt;2.6 at Week 12</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-front-icon">⚡</div>
+                <h3>Deep Joint Control</h3>
+                <p>ACR50 Response</p>
+                <div class="card-flip-hint">Click to reveal results</div>
+              </div>
+              <div class="flashcard-back">
+                <div class="card-back-label">Greater Relief</div>
+                <div class="card-compare">
+                  <div class="compare-drug winner">
+                    <span class="drug-name-sm">RINVOQ</span>
+                    <span class="drug-pct">38%</span>
+                    <div class="compare-bar" style="width:100%"></div>
+                  </div>
+                  <div class="compare-drug">
+                    <span class="drug-name-sm">Adalimumab</span>
+                    <span class="drug-pct dim">27%</span>
+                    <div class="compare-bar secondary" style="width:71%"></div>
+                  </div>
+                </div>
+                <p class="card-footnote">At Week 12</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-front-icon">💊</div>
+                <h3>Pain Reduction</h3>
+                <p>Patient Reported Outcomes</p>
+                <div class="card-flip-hint">Click to reveal results</div>
+              </div>
+              <div class="flashcard-back">
+                <div class="card-back-label">Less Pain</div>
+                <div class="card-compare">
+                  <div class="compare-drug winner">
+                    <span class="drug-name-sm">RINVOQ</span>
+                    <span class="drug-pct">−3.2</span>
+                    <div class="compare-bar" style="width:100%"></div>
+                  </div>
+                  <div class="compare-drug">
+                    <span class="drug-name-sm">Adalimumab</span>
+                    <span class="drug-pct dim">−2.4</span>
+                    <div class="compare-bar secondary" style="width:75%"></div>
+                  </div>
+                </div>
+                <p class="card-footnote">Mean change from baseline at Week 12</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 6: Impact Statement (dark) – Safety intro -->
+      <div class="block block-impact dark" data-block="5">
+        <div class="impact-inner">
+          <p class="impact-text">Superior efficacy must be supported by a <strong>well-studied safety profile</strong>.</p>
+          <p class="impact-sub">Let's review the Treatment-Emergent Adverse Events (TEAEs) from the SELECT-SWITCH trial through Week 12.</p>
+        </div>
+      </div>
+
+      <!-- BLOCK 7: Accordion – Safety Data -->
+      <div class="block block-accordion" data-block="6" id="safety">
+        <div class="block-label">
+          <span class="block-tag">Safety Profile</span>
+          <span class="block-source">SELECT-SWITCH Trial · Week 12</span>
+        </div>
+        <h2 class="block-heading">Treatment-Emergent Adverse Events</h2>
+
+        <div class="accordion">
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+              <div class="accordion-icon-wrap">
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 6v4m0 4h.01"/></svg>
+              </div>
+              <span class="accordion-title">Serious Infections &amp; TB</span>
+              <div class="accordion-badge comparable">Comparable</div>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <div class="safety-chart">
+                  <div class="safety-bar-group">
+                    <div class="safety-bar-label">RINVOQ + MTX</div>
+                    <div class="safety-bar-track"><div class="safety-bar-fill gold" style="width:8%"><span class="bar-val">0.8%</span></div></div>
+                  </div>
+                  <div class="safety-bar-group">
+                    <div class="safety-bar-label">Adalimumab + MTX</div>
+                    <div class="safety-bar-track"><div class="safety-bar-fill muted" style="width:8%"><span class="bar-val">0.8%</span></div></div>
+                  </div>
+                </div>
+                <div class="safety-highlight-box">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v4a1 1 0 102 0V7zm-1 8a1 1 0 100-2 1 1 0 000 2z"/></svg>
+                  <span><strong>0</strong> cases of Active TB in either treatment group</span>
+                </div>
+                <p class="accordion-text">In the SELECT-SWITCH trial at Week 12, the safety profile was comparable to the active comparator. Serious infections occurred in <strong>0.8%</strong> of patients on RINVOQ + MTX and <strong>0.8%</strong> on Adalimumab + MTX.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+              <div class="accordion-icon-wrap">
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </div>
+              <span class="accordion-title">Cardiovascular &amp; VTE Risk</span>
+              <div class="accordion-badge zero">0 Events</div>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <div class="cv-zero-display">
+                  <div class="zero-stat">
+                    <span class="zero-num">0</span>
+                    <span class="zero-label">Adjudicated MACE<br><small>Major Adverse Cardiovascular Events</small></span>
+                  </div>
+                  <div class="zero-divider"></div>
+                  <div class="zero-stat">
+                    <span class="zero-num">0</span>
+                    <span class="zero-label">Adjudicated VTEs<br><small>Venous Thromboembolisms</small></span>
+                  </div>
+                </div>
+                <p class="accordion-text">Through Week 12, there were <strong>0</strong> adjudicated MACE and <strong>0</strong> adjudicated VTEs across both the RINVOQ and Adalimumab groups.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+              <div class="accordion-icon-wrap">
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="accordion-title">Herpes Zoster (HZ)</span>
+              <div class="accordion-badge favorable">Favorable</div>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <div class="safety-chart">
+                  <div class="safety-bar-group">
+                    <div class="safety-bar-label">RINVOQ + MTX</div>
+                    <div class="safety-bar-track"><div class="safety-bar-fill gold" style="width:4%"><span class="bar-val">0.4%</span></div></div>
+                  </div>
+                  <div class="safety-bar-group">
+                    <div class="safety-bar-label">Adalimumab + MTX</div>
+                    <div class="safety-bar-track"><div class="safety-bar-fill muted" style="width:16%"><span class="bar-val">1.6%</span></div></div>
+                  </div>
+                </div>
+                <p class="accordion-text">Herpes Zoster events were reported in <strong>0.4%</strong> (n=1) of patients receiving RINVOQ + MTX, compared to <strong>1.6%</strong> (n=4) of patients receiving Adalimumab + MTX.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 8: Durability Data -->
+      <div class="block block-durability dark-card" data-block="7" id="durability">
+        <div class="durability-layout">
+          <div class="durability-chart-side">
+            <div class="durability-chart-wrap">
+              <div class="chart-label-y">% Clinical Remission (DAS28-CRP &lt;2.6)</div>
+              <div class="durability-bars">
+                <div class="dur-bar-group">
+                  <div class="dur-bars">
+                    <div class="dur-bar rinvoq" style="height:60%"><span class="dur-val">~40%</span></div>
+                    <div class="dur-bar ada" style="height:40%"></div>
+                  </div>
+                  <span class="dur-label">Wk 12</span>
+                </div>
+                <div class="dur-bar-group">
+                  <div class="dur-bars">
+                    <div class="dur-bar rinvoq" style="height:55%"><span class="dur-val"></span></div>
+                    <div class="dur-bar ada" style="height:38%"></div>
+                  </div>
+                  <span class="dur-label">Yr 1</span>
+                </div>
+                <div class="dur-bar-group">
+                  <div class="dur-bars">
+                    <div class="dur-bar rinvoq" style="height:50%"><span class="dur-val"></span></div>
+                    <div class="dur-bar ada" style="height:35%"></div>
+                  </div>
+                  <span class="dur-label">Yr 2</span>
+                </div>
+                <div class="dur-bar-group">
+                  <div class="dur-bars">
+                    <div class="dur-bar rinvoq" style="height:42%"><span class="dur-val"></span></div>
+                    <div class="dur-bar ada" style="height:30%"></div>
+                  </div>
+                  <span class="dur-label">Yr 3</span>
+                </div>
+                <div class="dur-bar-group">
+                  <div class="dur-bars">
+                    <div class="dur-bar rinvoq" style="height:36%"><span class="dur-val">31.8%</span></div>
+                    <div class="dur-bar ada" style="height:26%"><span class="dur-val ada-val">23.2%</span></div>
+                  </div>
+                  <span class="dur-label">Yr 5</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-dot gold"></span><span>RINVOQ</span>
+                <span class="legend-dot muted"></span><span>Adalimumab</span>
+              </div>
+            </div>
+          </div>
+          <div class="durability-text-side">
+            <div class="durability-tag">Long-Term Control</div>
+            <h2 class="durability-title">Control That's Shown To Last</h2>
+            <p class="durability-body">Beyond the initial switch, maintaining disease control is critical. In patients with moderate to severe active RA and an inadequate response to MTX, RINVOQ + MTX demonstrated durable clinical remission (DAS28-CRP &lt;2.6) through <strong>5 years (264 weeks)</strong>.</p>
+            <div class="durability-stats">
+              <div class="dur-stat">
+                <span class="dur-stat-num gold"><span id="stat-rinvoq" data-target="31.8">0</span>%</span>
+                <span class="dur-stat-label">RINVOQ — Year 5 remission</span>
+              </div>
+              <div class="dur-stat">
+                <span class="dur-stat-num muted"><span id="stat-ada" data-target="23.2">0</span>%</span>
+                <span class="dur-stat-label">Adalimumab — Year 5 remission</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 9: Clinical Challenge Note -->
+      <div class="block block-note gray" data-block="8" id="quiz">
+        <div class="note-inner">
+          <div class="note-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm0-7v-4m0-4h.01"/></svg>
+          </div>
+          <div class="note-content">
+            <strong>Clinical Challenge</strong>
+            <p>You have reviewed Elena's profile and the SELECT-SWITCH evidence. Test your clinical knowledge before unlocking the final RA Patient Toolkit.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCKS 10-12: Knowledge Check Questions -->
+      <div class="block block-quiz" data-block="9">
+        <div class="quiz-progress">
+          <span class="quiz-label">Knowledge Check</span>
+          <div class="quiz-dots">
+            <span class="quiz-dot active" id="qdot-0"></span>
+            <span class="quiz-dot" id="qdot-1"></span>
+            <span class="quiz-dot" id="qdot-2"></span>
+          </div>
+          <span class="quiz-counter" id="quiz-counter">Question 1 of 3</span>
+        </div>
+
+        <!-- Q1 -->
+        <div class="quiz-question active" id="q-0">
+          <h3 class="q-text">Based on the SELECT-SWITCH data, what percentage of TNFi-IR patients on RINVOQ + MTX achieved Clinical Remission (DAS28-CRP &lt;2.6) at Week 12?</h3>
+          <div class="q-options">
+            <button class="q-option" onclick="selectAnswer(this, 0, true)"><span class="option-letter">A</span><span>28%</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 0, false)"><span class="option-letter">B</span><span>43%</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 0, false)"><span class="option-letter">C</span><span>15%</span></button>
+          </div>
+          <div class="q-feedback hidden" id="fb-0">
+            <div class="feedback-icon correct">✓</div>
+            <p><em>28% is correct.</em> RINVOQ demonstrated superiority with 28% of patients achieving clinical remission at Week 12, compared to 15% on the active comparator.</p>
+            <button class="btn-next-q" onclick="goNextQ(0)">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-question" id="q-1">
+          <h3 class="q-text">When evaluating the treatment-emergent adverse events at Week 12 in the SELECT-SWITCH trial, how many adjudicated MACE or VTE events were reported in the RINVOQ group?</h3>
+          <div class="q-options">
+            <button class="q-option" onclick="selectAnswer(this, 1, true)"><span class="option-letter">A</span><span>0</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 1, false)"><span class="option-letter">B</span><span>2</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 1, false)"><span class="option-letter">C</span><span>4</span></button>
+          </div>
+          <div class="q-feedback hidden" id="fb-1">
+            <div class="feedback-icon correct">✓</div>
+            <p><em>0 is correct.</em> There were 0 adjudicated MACE and 0 adjudicated VTEs reported across both the RINVOQ and Adalimumab treatment groups through Week 12.</p>
+            <button class="btn-next-q" onclick="goNextQ(1)">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-question" id="q-2">
+          <h3 class="q-text">Elena is a 55-year-old RA patient with an inadequate response to her first TNFi. According to the SELECT-SWITCH study design, what background therapy must she remain on while initiating RINVOQ?</h3>
+          <div class="q-options">
+            <button class="q-option" onclick="selectAnswer(this, 2, false)"><span class="option-letter">A</span><span>No background therapy (Monotherapy)</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 2, true)"><span class="option-letter">B</span><span>A stable dose of MTX</span></button>
+            <button class="q-option" onclick="selectAnswer(this, 2, false)"><span class="option-letter">C</span><span>Oral corticosteroids</span></button>
+          </div>
+          <div class="q-feedback hidden" id="fb-2">
+            <div class="feedback-icon correct">✓</div>
+            <p><em>A stable dose of MTX is correct.</em> The SELECT-SWITCH trial evaluated RINVOQ versus Adalimumab specifically in patients continuing on a stable background of methotrexate (MTX).</p>
+            <button class="btn-next-q" onclick="completeQuiz()">Complete Quiz ✓</button>
+          </div>
+        </div>
+
+        <!-- Quiz Complete -->
+        <div class="quiz-complete hidden" id="quiz-complete">
+          <div class="quiz-complete-icon">🏆</div>
+          <h3>Knowledge Check Complete!</h3>
+          <p>Excellent clinical reasoning. You've demonstrated mastery of the SELECT-SWITCH evidence base.</p>
+          <div class="quiz-score">3/3 Correct</div>
+        </div>
+      </div>
+
+      <!-- BLOCK 13: Clinical Crossroads -->
+      <div class="block block-crossroads" data-block="10">
+        <div class="crossroads-layout">
+          <div class="crossroads-img-side">
+            <div class="crossroads-img-placeholder">
+              <div class="crossroads-img-inner">
+                <div class="patient-silhouette">
+                  <svg viewBox="0 0 100 140" fill="none">
+                    <circle cx="50" cy="30" r="20" fill="rgba(255,209,0,0.3)" stroke="#ffd100" stroke-width="1.5"/>
+                    <path d="M20 140 Q30 80 50 70 Q70 80 80 140" fill="rgba(255,209,0,0.15)" stroke="#ffd100" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="crossroads-text-side">
+            <div class="crossroads-tag">The Clinical Crossroads</div>
+            <h2>Elena asks:</h2>
+            <blockquote class="crossroads-quote">
+              "Doctor, you have seen my Week 12 labs, and you know how much pain I am still in on this current biologic. The morning stiffness is making it hard to even drive to work. <strong>What is our next step to get this under control?</strong>"
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 14: Decision Buttons -->
+      <div class="block block-decision" data-block="11">
+        <p class="decision-prompt">As Elena's physician, what would you recommend?</p>
+        <div class="decision-buttons">
+          <button class="decision-btn incorrect-choice" onclick="makeDecision(this, false)">
+            <div class="decision-btn-icon">⏸</div>
+            <div class="decision-btn-text">
+              <strong>Maintain current TNFi therapy</strong>
+              <span>Continue for 3 more months</span>
+            </div>
+          </button>
+          <button class="decision-btn correct-choice" onclick="makeDecision(this, true)">
+            <div class="decision-btn-icon">✓</div>
+            <div class="decision-btn-text">
+              <strong>Switch to RINVOQ</strong>
+              <span>Target clinical remission</span>
+            </div>
+          </button>
+        </div>
+        <div class="decision-feedback hidden" id="decision-feedback"></div>
+      </div>
+
+      <!-- BLOCK 15: Thank You Note -->
+      <div class="block block-note gray" data-block="12" id="thanks-note">
+        <div class="note-inner">
+          <div class="note-icon thankyou">💬</div>
+          <div class="note-content">
+            <p class="note-quote">"Thank you, Doctor. This gives me hope." — <strong>Elena</strong></p>
+            <p>Let's look at exactly how this switch works at the cellular level.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 16: PDF Download -->
+      <div class="block block-attachment" data-block="13">
+        <div class="attachment-card">
+          <div class="attachment-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6M9 9h1"/></svg>
+          </div>
+          <div class="attachment-info">
+            <span class="attachment-type">PDF · 7.2 MB</span>
+            <h3 class="attachment-name">RINVOQ RA SELECT-SWITCH CLM Supplement</h3>
+            <p class="attachment-desc">Complete clinical data supplement including full efficacy tables, safety data, and prescribing information reference.</p>
+          </div>
+          <button class="attachment-download" onclick="downloadPDF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <!-- BLOCK 17: Mechanism of Action – Labeled Graphic -->
+      <div class="block block-moa" data-block="14" id="moa">
+        <div class="block-label">
+          <span class="block-tag">Mechanism of Action</span>
+        </div>
+        <h2 class="block-heading">How RINVOQ Works</h2>
+        <p class="block-subheading">Click the markers to explore the intracellular mechanism</p>
+        <div class="moa-graphic">
+          <div class="moa-diagram">
+            <!-- Cell visualization -->
+            <div class="cell-outer">
+              <div class="cell-membrane-label">Cell Membrane</div>
+              <div class="cell-inner-space">
+                <div class="cell-nucleus">
+                  <div class="nucleus-label">Nucleus</div>
+                  <div class="nucleus-dna">DNA</div>
+                </div>
+                <div class="jak-pathway">
+                  <div class="jak-label">JAK1 Pathway</div>
+                  <div class="rinvoq-molecule">
+                    <div class="molecule-pulse"></div>
+                    <span>RINVOQ</span>
+                  </div>
+                </div>
+                <!-- Pathway arrows -->
+                <svg class="pathway-svg" viewBox="0 0 300 200">
+                  <defs>
+                    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                      <polygon points="0 0, 8 3, 0 6" fill="rgba(255,209,0,0.7)"/>
+                    </marker>
+                  </defs>
+                  <path d="M80 40 Q150 80 220 120" stroke="rgba(255,209,0,0.4)" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+                  <path d="M220 40 Q150 80 80 120" stroke="rgba(144,18,74,0.5)" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+                </svg>
+                <!-- Cytokine labels -->
+                <div class="cytokine il6">IL-6 ↑</div>
+                <div class="cytokine tnf">TNF-α ↑</div>
+              </div>
+            </div>
+
+            <!-- Markers -->
+            <button class="moa-marker" id="marker-0" style="top:20%; left:62%" onclick="activateMarker(0)"
+              title="Selective JAK1 Inhibition">
+              <div class="marker-pulse"></div>
+              <span class="marker-num">01</span>
+            </button>
+            <button class="moa-marker" id="marker-1" style="top:48%; left:39%" onclick="activateMarker(1)"
+              title="Intracellular Targeting">
+              <div class="marker-pulse"></div>
+              <span class="marker-num">02</span>
+            </button>
+            <button class="moa-marker" id="marker-2" style="top:60%; left:68%" onclick="activateMarker(2)"
+              title="Rapid Disruption">
+              <div class="marker-pulse"></div>
+              <span class="marker-num">03</span>
+            </button>
+          </div>
+
+          <!-- Info Panel -->
+          <div class="moa-info-panel">
+            <div class="moa-info active" id="moa-info-0">
+              <div class="moa-info-num">01</div>
+              <h3>Selective JAK1 Inhibition</h3>
+              <p>It selectively inhibits the JAK1 pathway, a primary driver of the pro-inflammatory cytokines responsible for RA joint damage.</p>
+            </div>
+            <div class="moa-info" id="moa-info-1">
+              <div class="moa-info-num">02</div>
+              <h3>Intracellular Targeting</h3>
+              <p>Unlike standard biologics that work outside the cell, RINVOQ penetrates the cellular membrane to target inflammation at the source.</p>
+            </div>
+            <div class="moa-info" id="moa-info-2">
+              <div class="moa-info-num">03</div>
+              <h3>Rapid Disruption</h3>
+              <p>This deep, intracellular blockade rapidly disrupts the inflammatory cascade, delivering the superior clinical remission and pain relief seen in the SELECT-SWITCH trial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLETION BLOCK -->
+      <div class="block block-completion" data-block="15" id="completion">
+        <div class="completion-inner">
+          <div class="completion-icon">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="38" stroke="#ffd100" stroke-width="2" stroke-dasharray="239" class="completion-circle"/>
+              <path d="M24 40l12 12 20-24" stroke="#ffd100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="completion-check"/>
+            </svg>
+          </div>
+          <h2>Lesson Complete</h2>
+          <p>You've completed <strong>MEET ELENA</strong> and the SELECT-SWITCH clinical review.</p>
+          <div class="completion-actions">
+            <button class="btn-primary" onclick="goHome()">← Return to Course Home</button>
+            <button class="btn-secondary" onclick="downloadPDF()">Download CLM Supplement ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISI / Footnote -->
+      <div class="lesson-footer">
+        <p><strong>ISI:</strong> RINVOQ® (upadacitinib) — Please see full Prescribing Information, including Boxed Warning, and Medication Guide.</p>
+        <p>SELECT-SWITCH: A Phase 3 randomized controlled trial evaluating RINVOQ vs. Adalimumab in patients with moderately to severely active RA and an inadequate response to TNFi therapy.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
