@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SELECT-SWITCH: Elevating the Standard of Care in TNFi-IR RA</title>
   <meta name="description" content="Explore head-to-head evidence from the SELECT-SWITCH trial proving the clinical superiority of RINVOQ in achieving rapid remission for TNFi-IR Rheumatoid Arthritis patients.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -75,19 +73,19 @@
     <!-- SIDEBAR -->
     <nav class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" title="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
         <div class="sidebar-brand">
           <span class="brand-rinvoq">RINVOQ</span>
           <span class="brand-sep">|</span>
-          <span class="brand-sub">Clinical Review</span>
+          <span class="brand-sub">Clinical</span>
         </div>
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" title="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
 
       <div class="sidebar-progress-wrap">
         <div class="sidebar-progress-label">
-          <span>Course Progress</span>
+          <span>Module Progress</span>
           <span id="progress-pct">0%</span>
         </div>
         <div class="sidebar-progress-track">
@@ -96,13 +94,13 @@
       </div>
 
       <div class="sidebar-lessons">
-        <div class="sidebar-section-label">SECTION 1 OF 1</div>
-        <div class="sidebar-lesson active" onclick="scrollToBlock(0)">
+        <div class="sidebar-section-label">SELECT-SWITCH Trial</div>
+        <div class="sidebar-lesson active" onclick="goToSlide(0)">
           <div class="lesson-icon">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 7h6M7 10h6M7 13h4"/></svg>
           </div>
           <div class="lesson-info">
-            <span class="lesson-name">MEET ELENA</span>
+            <span class="lesson-name">Patient Case: Elena</span>
             <span class="lesson-status" id="lesson-status">In Progress</span>
           </div>
           <div class="lesson-check" id="lesson-check">
@@ -112,24 +110,20 @@
       </div>
 
       <div class="sidebar-toc">
-        <div class="sidebar-section-label">IN THIS LESSON</div>
-        <button class="toc-item" onclick="scrollToSection('intro')">Patient Profile</button>
-        <button class="toc-item" onclick="scrollToSection('burden')">Clinical Burden</button>
-        <button class="toc-item" onclick="scrollToSection('efficacy')">Efficacy Data</button>
-        <button class="toc-item" onclick="scrollToSection('safety')">Safety Profile</button>
-        <button class="toc-item" onclick="scrollToSection('durability')">Long-Term Control</button>
-        <button class="toc-item" onclick="scrollToSection('quiz')">Knowledge Check</button>
-        <button class="toc-item" onclick="scrollToSection('moa')">Mechanism of Action</button>
+        <div class="sidebar-section-label">Navigation</div>
+        <button class="toc-item active" onclick="goToSlide(0)">Patient Introduction</button>
+        <button class="toc-item" onclick="goToSlide(2)">Clinical Burden</button>
+        <button class="toc-item" onclick="goToSlide(4)">Efficacy Outcomes</button>
+        <button class="toc-item" onclick="goToSlide(6)">Safety Analysis</button>
+        <button class="toc-item" onclick="goToSlide(7)">Long-Term Data</button>
+        <button class="toc-item" onclick="goToSlide(10)">Knowledge Check</button>
+        <button class="toc-item" onclick="goToSlide(17)">Molecular MoA</button>
       </div>
 
       <div class="sidebar-footer">
-        <div class="nav-buttons">
-          <button class="nav-btn prev" disabled>← Previous</button>
-          <button class="nav-btn next" onclick="markComplete()">Complete →</button>
-        </div>
         <button class="btn-home" onclick="goHome()">
           <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z"/></svg>
-          Course Home
+          Exit to Dashboard
         </button>
       </div>
     </nav>
@@ -138,28 +132,36 @@
     <main class="lesson-content" id="lesson-content">
 
       <!-- LESSON HEADER -->
-      <div class="lesson-header" id="intro">
+      <div class="lesson-header active-slide" id="intro">
         <div class="lesson-header-bg"></div>
         <div class="lesson-header-content">
-          <div class="lesson-breadcrumb">Section 1 of 1</div>
-          <h1 class="lesson-title">MEET ELENA</h1>
-          <p class="lesson-tagline">A Clinical Case Study in TNFi-IR Rheumatoid Arthritis</p>
+          <div class="lesson-breadcrumb"><span>Medical Education</span> / <span>RA Clinical Case</span></div>
+          <h1 class="lesson-title">THE ELENA CASE STUDY</h1>
+          <p class="lesson-tagline">Achieving Rapid Remission in TNFi-IR Rheumatoid Arthritis</p>
+          <div class="header-badge-row">
+            <span class="badge-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 15m remaining</span>
+            <span class="badge-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Certified Review</span>
+          </div>
         </div>
       </div>
 
-      <!-- BLOCK 1: Hero Image -->
+      <!-- BLOCK 1: Patient Intro -->
       <div class="block block-hero" data-block="0">
         <div class="hero-image-container">
           <div class="hero-img-placeholder">
-            <div class="hero-overlay">
+            <div class="hero-glass-overlay">
               <div class="hero-patient-card">
-                <div class="patient-avatar">
-                  <div class="avatar-ring"></div>
-                  <span class="patient-initials">E</span>
+                <div class="patient-avatar-wrap">
+                  <div class="avatar-glow"></div>
+                  <div class="patient-avatar"></div>
                 </div>
-                <div class="patient-quick-info">
-                  <h2>Elena, 55</h2>
-                  <p>TNFi-Inadequate Responder · RA Patient</p>
+                <div class="patient-details">
+                  <span class="patient-tag">RA Patient Profile</span>
+                  <h3>Elena, 55</h3>
+                  <div class="patient-meta">
+                    <span class="meta-pillar">10Y Diagnosis</span>
+                    <span class="meta-pillar">TNFi-Inadequate Responder</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -338,7 +340,7 @@
         <p class="block-subheading">Click each card to reveal the SELECT-SWITCH results</p>
         <div class="flashcards-grid">
           <!-- Card 1 -->
-          <div class="flashcard" onclick="flipCard(this)">
+          <div class="flashcard bento-wide" onclick="flipCard(this)">
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <div class="card-front-icon">📊</div>
@@ -419,7 +421,7 @@
             </div>
           </div>
           <!-- Card 4 -->
-          <div class="flashcard" onclick="flipCard(this)">
+          <div class="flashcard bento-wide" onclick="flipCard(this)">
             <div class="flashcard-inner">
               <div class="flashcard-front">
                 <div class="card-front-icon">💊</div>
@@ -772,80 +774,78 @@
         </div>
       </div>
 
-      <!-- BLOCK 17: Mechanism of Action – Labeled Graphic -->
-      <div class="block block-moa" data-block="14" id="moa">
-        <div class="block-label">
-          <span class="block-tag">Mechanism of Action</span>
-        </div>
-        <h2 class="block-heading">How RINVOQ Works</h2>
-        <p class="block-subheading">Click the markers to explore the intracellular mechanism</p>
-        <div class="moa-graphic">
+      <!-- BLOCK 17: Molecular MoA -->
+      <div class="block block-moa" data-block="17">
+        <h2 class="dash-title">Molecular Mechanism</h2>
+        <p class="dash-subtitle">Targeting the JAK Signaling Pathway</p>
+        
+        <div class="moa-container card-glass">
           <div class="moa-diagram">
-            <!-- Cell visualization -->
-            <div class="cell-outer">
-              <div class="cell-membrane-label">Cell Membrane</div>
-              <div class="cell-inner-space">
-                <div class="cell-nucleus">
-                  <div class="nucleus-label">Nucleus</div>
-                  <div class="nucleus-dna">DNA</div>
+            <div class="moa-cell-wall"></div>
+            <!-- BIOLOGICAL PATHWAY SVG -->
+            <svg class="moa-pathway-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="glow-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:var(--rinvoq-gold);stop-opacity:0" />
+                  <stop offset="50%" style="stop-color:var(--rinvoq-gold);stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:var(--rinvoq-gold);stop-opacity:0" />
+                </linearGradient>
+              </defs>
+              <!-- Extracellular to Intracellular -->
+              <path class="path-signal" d="M200,10 Q200,40 180,80" stroke="url(#glow-gold)" stroke-width="2" fill="none" />
+              <!-- JAK1 to STAT -->
+              <path class="path-jak-stat" d="M180,100 Q150,150 200,220" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" fill="none" />
+              <path class="path-jak-stat-active" d="M180,100 Q150,150 200,220" stroke="var(--rinvoq-gold)" stroke-width="2" fill="none" stroke-dasharray="10,200" />
+            </svg>
+
+            <div class="moa-markers">
+              <div class="moa-marker active" data-marker="1" style="top: 25%; left: 45%;">
+                <div class="marker-pulse"></div>
+                <div class="marker-label">Active JAK1</div>
+                <div class="marker-tooltip card-glass">
+                  <h4>JAK1 Specificity</h4>
+                  <p>RINVOQ targets the ATP binding site of JAK1, prioritizing it over other JAK isoforms.</p>
                 </div>
-                <div class="jak-pathway">
-                  <div class="jak-label">JAK1 Pathway</div>
-                  <div class="rinvoq-molecule">
-                    <div class="molecule-pulse"></div>
-                    <span>RINVOQ</span>
-                  </div>
+              </div>
+              <div class="moa-marker" data-marker="2" style="top: 55%; left: 35%;">
+                <div class="marker-pulse"></div>
+                <div class="marker-label">STAT Proteins</div>
+                <div class="marker-tooltip card-glass">
+                  <h4>Phosphorylation Blocked</h4>
+                  <p>Selective JAK1 inhibition blocks downstream STAT phosphorylation, preventing nuclear translocation.</p>
                 </div>
-                <!-- Pathway arrows -->
-                <svg class="pathway-svg" viewBox="0 0 300 200">
-                  <defs>
-                    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                      <polygon points="0 0, 8 3, 0 6" fill="rgba(255,209,0,0.7)"/>
-                    </marker>
-                  </defs>
-                  <path d="M80 40 Q150 80 220 120" stroke="rgba(255,209,0,0.4)" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
-                  <path d="M220 40 Q150 80 80 120" stroke="rgba(144,18,74,0.5)" stroke-width="2" fill="none" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
-                </svg>
-                <!-- Cytokine labels -->
-                <div class="cytokine il6">IL-6 ↑</div>
-                <div class="cytokine tnf">TNF-α ↑</div>
+              </div>
+              <div class="moa-marker" data-marker="3" style="top: 80%; left: 50%;">
+                <div class="marker-pulse"></div>
+                <div class="marker-label">Cell Nucleus</div>
+                <div class="marker-tooltip card-glass">
+                  <h4>Pathway Interruption</h4>
+                  <p>Disrupting STAT signaling prevents the transcription of pro-inflammatory DNA, delivering rapid relief.</p>
+                </div>
               </div>
             </div>
-
-            <!-- Markers -->
-            <button class="moa-marker" id="marker-0" style="top:20%; left:62%" onclick="activateMarker(0)"
-              title="Selective JAK1 Inhibition">
-              <div class="marker-pulse"></div>
-              <span class="marker-num">01</span>
-            </button>
-            <button class="moa-marker" id="marker-1" style="top:48%; left:39%" onclick="activateMarker(1)"
-              title="Intracellular Targeting">
-              <div class="marker-pulse"></div>
-              <span class="marker-num">02</span>
-            </button>
-            <button class="moa-marker" id="marker-2" style="top:60%; left:68%" onclick="activateMarker(2)"
-              title="Rapid Disruption">
-              <div class="marker-pulse"></div>
-              <span class="marker-num">03</span>
-            </button>
           </div>
-
-          <!-- Info Panel -->
-          <div class="moa-info-panel">
-            <div class="moa-info active" id="moa-info-0">
-              <div class="moa-info-num">01</div>
-              <h3>Selective JAK1 Inhibition</h3>
-              <p>It selectively inhibits the JAK1 pathway, a primary driver of the pro-inflammatory cytokines responsible for RA joint damage.</p>
+          <div class="moa-sidebar">
+            <div class="moa-step active" data-step="1" onclick="activateMoAStep(1)">
+              <span class="step-num">01</span>
+              <div class="step-content">
+                <h3>Extracellular Signaling</h3>
+                <p>Cytokines bind to receptors on the cell surface, initiating JAK recruitment.</p>
+              </div>
             </div>
-            <div class="moa-info" id="moa-info-1">
-              <div class="moa-info-num">02</div>
-              <h3>Intracellular Targeting</h3>
-              <p>Unlike standard biologics that work outside the cell, RINVOQ penetrates the cellular membrane to target inflammation at the source.</p>
+            <div class="moa-step" data-step="2" onclick="activateMoAStep(2)">
+              <span class="step-num">02</span>
+              <div class="step-content">
+                <h3>Intracellular Blockade</h3>
+                <p>RINVOQ enters the cell and binds specifically to the JAK1 adenosine triphosphate (ATP) binding site.</p>
+              </div>
             </div>
-            <div class="moa-info" id="moa-info-2">
-              <div class="moa-info-num">03</div>
-              <h3>Rapid Disruption</h3>
-              <p>This deep, intracellular blockade rapidly disrupts the inflammatory cascade, delivering the superior clinical remission and pain relief seen in the SELECT-SWITCH trial.</p>
+            <div class="moa-step" data-step="3" onclick="activateMoAStep(3)">
+              <span class="step-num">03</span>
+              <div class="step-content">
+                <h3>Cascade Disruption</h3>
+                <p>This deep blockade interrupts the inflammatory cascade at the source, rapidly reducing joint damage.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -875,8 +875,20 @@
         <p>SELECT-SWITCH: A Phase 3 randomized controlled trial evaluating RINVOQ vs. Adalimumab in patients with moderately to severely active RA and an inadequate response to TNFi therapy.</p>
       </div>
 
-    </main>
-  </div>
+    <!-- PLAYER CONTROLS -->
+    <div class="player-controls">
+      <button class="player-btn" id="btn-prev" onclick="prevSlide()" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Previous</span>
+      </button>
+      <div class="player-counter" id="slide-counter">1 / 15</div>
+      <button class="player-btn" id="btn-next" onclick="nextSlide()">
+        <span>Next</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+  </div> <!-- /main-app -->
 
   <script src="js/app.js"></script>
 </body>

@@ -1,11 +1,12 @@
 /* JS APP LOGIC: SELECT-SWITCH STUDIO */
 
 // STATE MANAGEMENT
-let currentBlock = 0;
+let currentSlideIndex = 0;
 let progress = 0;
 let quizScore = 0;
 let currentQuestion = 0;
 let quizCompleted = false;
+let slides = [];
 
 // DOM ELEMENTS
 const coverPage = document.getElementById('cover-page');
@@ -18,9 +19,12 @@ const progressPct = document.getElementById('progress-pct');
 function startCourse() {
   coverPage.classList.add('hidden');
   mainApp.classList.remove('hidden');
-  updateProgress();
-  initRevealAnimations();
-  console.log("Course Started");
+  
+  // Cache all slides globally (Headers and Blocks)
+  slides = Array.from(document.querySelectorAll('.lesson-header, .block'));
+  
+  goToSlide(0);
+  console.log("Course Started. Total Slides:", slides.length);
 }
 
 function goHome() {
@@ -28,36 +32,138 @@ function goHome() {
   coverPage.classList.remove('hidden');
 }
 
-// SIDEBAR INTERACTION
+// SIDEBAR TOGGLE
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
+  const playerControls = document.querySelector('.player-controls');
   sidebar.classList.toggle('collapsed');
+  
+  if (sidebar.classList.contains('collapsed')) {
+    playerControls.style.left = '0';
+  } else {
+    playerControls.style.left = 'var(--sidebar-w)';
+  }
+}
+
+// SLIDE PLAYER NAVIGATION
+function goToSlide(index) {
+  if (index < 0 || index >= slides.length) return;
+  
+  currentSlideIndex = index;
+  
+  // Hide all slides
+  slides.forEach(slide => {
+    slide.classList.remove('active-slide');
+  });
+  
+  // Show target slide
+  slides[currentSlideIndex].classList.add('active-slide');
+  
+  // Reset scroll pos
+  lessonContent.scrollTop = 0;
+  
+  // Reset MoA if leaving/entering
+  resetMoAIfNecessary(index);
+  
+  updatePlayerControls();
+  updateProgress();
+  updateSidebarMenu();
+}
+
+let moaInterval = null;
+
+function resetMoAIfNecessary(index) {
+  const moaBlock = document.querySelector('.block-moa');
+  if (!moaBlock) return;
+  
+  const slide = slides[index];
+  if (slide === moaBlock) {
+    // START AUTOMATED SEQUENCE
+    startMoASequence(moaBlock);
+  } else {
+    // STOP AND RESET
+    if (moaInterval) {
+      clearInterval(moaInterval);
+      moaInterval = null;
+    }
+  }
+}
+
+function startMoASequence(container) {
+  let step = 1;
+  activateMoAStep(step);
+  
+  if (moaInterval) clearInterval(moaInterval);
+  moaInterval = setInterval(() => {
+    step++;
+    if (step > 3) {
+      clearInterval(moaInterval);
+      moaInterval = null;
+    } else {
+      activateMoAStep(step);
+    }
+  }, 3500); // 3.5s per step for "Premium Liquid" feel
+}
+
+function nextSlide() {
+  if (currentSlideIndex < slides.length - 1) {
+    goToSlide(currentSlideIndex + 1);
+  }
+}
+
+function prevSlide() {
+  if (currentSlideIndex > 0) {
+    goToSlide(currentSlideIndex - 1);
+  }
+}
+
+// CONTROL BAR ACTIONS
+function updatePlayerControls() {
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const counter = document.getElementById('slide-counter');
+  
+  if(btnPrev && btnNext && counter) {
+    btnPrev.disabled = (currentSlideIndex === 0);
+    
+    if (currentSlideIndex === slides.length - 1) {
+      btnNext.querySelector('span').innerText = "Complete";
+      btnNext.classList.add('btn-complete');
+    } else {
+      btnNext.querySelector('span').innerText = "Next";
+      btnNext.classList.remove('btn-complete');
+    }
+    
+    counter.innerText = `${currentSlideIndex + 1} / ${slides.length}`;
+  }
 }
 
 // PROGRESS TRACKING
 function updateProgress() {
-  const blocks = document.querySelectorAll('.block');
-  const scrollPos = lessonContent.scrollTop + lessonContent.clientHeight / 2;
+  progress = Math.round(((currentSlideIndex + 1) / slides.length) * 100);
   
-  blocks.forEach((block, index) => {
-    if (scrollPos >= block.offsetTop) {
-      currentBlock = index;
-    }
-  });
-
-  const totalBlocks = blocks.length;
-  progress = Math.round(((currentBlock + 1) / totalBlocks) * 100);
-  
-  progressFill.style.width = `${progress}%`;
-  progressPct.innerText = `${progress}%`;
+  if (progressFill) progressFill.style.width = `${progress}%`;
+  if (progressPct) progressPct.innerText = `${progress}%`;
   
   if (progress === 100) {
-    document.getElementById('lesson-status').innerText = "Complete";
-    document.getElementById('lesson-check').classList.add('visible');
+    const status = document.getElementById('lesson-status');
+    const check = document.getElementById('lesson-check');
+    if (status) status.innerText = "Complete";
+    if (check) check.classList.add('visible');
   }
 }
 
-lessonContent.addEventListener('scroll', updateProgress);
+// UPDATE SIDEBAR 
+function updateSidebarMenu() {
+  const tocItems = document.querySelectorAll('.toc-item');
+  tocItems.forEach((item, idx) => {
+    if (idx === currentSlideIndex) {
+      item.classList.add('active');
+    } else {
+      item.classList.remove('active');
+    }
+  });
+}
 
 // TABS LOGIC
 function switchTab(btn, index) {
@@ -81,14 +187,9 @@ function flipCard(card) {
 function toggleAccordion(header) {
   const item = header.closest('.accordion-item');
   const allItems = item.parentElement.querySelectorAll('.accordion-item');
-  
   const isActive = item.classList.contains('active');
-  
   allItems.forEach(i => i.classList.remove('active'));
-  
-  if (!isActive) {
-    item.classList.add('active');
-  }
+  if (!isActive) item.classList.add('active');
 }
 
 // QUIZ LOGIC
@@ -106,17 +207,14 @@ function selectAnswer(btn, questionIndex, isCorrect) {
     quizScore++;
   } else {
     btn.classList.add('wrong');
-    // Find and highlight correct answer
     options.forEach(opt => {
-      if (opt.getAttribute('onclick').includes('true')) {
-        opt.classList.add('correct');
-      }
+      if (opt.getAttribute('onclick').includes('true')) opt.classList.add('correct');
     });
   }
 
   feedback.classList.remove('hidden');
   const dot = document.getElementById(`qdot-${questionIndex}`);
-  dot.classList.add('done');
+  if (dot) dot.classList.add('done');
 }
 
 function goNextQ(currentIndex) {
@@ -125,120 +223,70 @@ function goNextQ(currentIndex) {
   const dot = document.getElementById(`qdot-${currentIndex + 1}`);
   const counter = document.getElementById('quiz-counter');
 
-  currentQ.classList.remove('active');
-  nextQ.classList.add('active');
-  dot.classList.add('active');
-  counter.innerText = `Question ${currentIndex + 2} of 3`;
+  if (currentQ) currentQ.classList.remove('active');
+  if (nextQ) nextQ.classList.add('active');
+  if (dot) dot.classList.add('active');
+  if (counter) counter.innerText = `Question ${currentIndex + 2} of 3`;
 }
 
 function completeQuiz() {
   const currentQ = document.getElementById(`q-2`);
   const completeScreen = document.getElementById('quiz-complete');
-  currentQ.classList.remove('active');
-  completeScreen.classList.remove('hidden');
-  completeScreen.querySelector('.quiz-score').innerText = `${quizScore}/3 Correct`;
-  console.log("Quiz Completed. Score:", quizScore);
+  if (currentQ) currentQ.classList.remove('active');
+  if (completeScreen) {
+    completeScreen.classList.remove('hidden');
+    const scoreEl = completeScreen.querySelector('.quiz-score');
+    if (scoreEl) scoreEl.innerText = `${quizScore}/3 Correct`;
+  }
 }
 
 // DECISION LOGIC
 function makeDecision(btn, isCorrect) {
   const feedback = document.getElementById('decision-feedback');
-  feedback.classList.remove('hidden');
+  if (feedback) feedback.classList.remove('hidden');
   
   if (isCorrect) {
     btn.classList.add('correct');
-    feedback.innerHTML = `<div class="decision-success">
+    if (feedback) feedback.innerHTML = `<div class="decision-success">
       <strong>Correct Decision.</strong> Switching to RINVOQ targets clinical remission for patients like Elena who have hit a plateau on their first TNFi.
     </div>`;
   } else {
     btn.classList.add('incorrect');
-    feedback.innerHTML = `<div class="decision-error">
+    if (feedback) feedback.innerHTML = `<div class="decision-error">
       <strong>Clinical Reconsideration:</strong> Maintaining current therapy when a plateau has been reached may prolong patient suffering. Head-to-Head data suggests switching to RINVOQ offers superior outcomes.
     </div>`;
   }
 }
 
 // MOA INTERACTIVITY
+function activateMoAStep(step) {
+  const container = document.querySelector('.block-moa');
+  if (!container) return;
+  
+  container.setAttribute('data-active-step', step);
+  
+  // Highlight sidebar steps
+  const steps = container.querySelectorAll('.moa-step');
+  steps.forEach(s => {
+    s.classList.remove('active');
+    if (parseInt(s.getAttribute('data-step')) === step) s.classList.add('active');
+  });
+  
+  // Activate markers
+  const markers = container.querySelectorAll('.moa-marker');
+  markers.forEach(m => {
+    m.classList.remove('active');
+    if (parseInt(m.getAttribute('data-marker')) === step) m.classList.add('active');
+  });
+}
+
 function activateMarker(index) {
-  const infoPanels = document.querySelectorAll('.moa-info');
-  const markers = document.querySelectorAll('.moa-marker');
-
-  infoPanels.forEach(p => p.classList.remove('active'));
-  markers.forEach(m => m.classList.remove('active'));
-
-  infoPanels[index].classList.add('active');
-  markers[index].classList.add('active');
-}
-
-// REVEAL ON SCROLL
-function initRevealAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        
-        // Counter animation if it's the durability block
-        if (entry.target.id === 'durability') {
-          animateDurabilityStats();
-        }
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.block, .lesson-header-content').forEach(el => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-}
-
-function animateDurabilityStats() {
-  const stats = [
-    { id: 'stat-rinvoq', target: 31.8 },
-    { id: 'stat-ada', target: 23.2 }
-  ];
-
-  stats.forEach(s => {
-    const el = document.getElementById(s.id);
-    let count = 0;
-    const duration = 2000;
-    const interval = 20;
-    const step = s.target / (duration / interval);
-    
-    const timer = setInterval(() => {
-      count += step;
-      if (count >= s.target) {
-        el.innerText = s.target;
-        clearInterval(timer);
-      } else {
-        el.innerText = count.toFixed(1);
-      }
-    }, interval);
-  });
+  activateMoAStep(index + 1);
 }
 
 // DOWNLOAD PDF HELPER
 function downloadPDF() {
-  alert("Downloading: RINVOQ RA SELECT-SWITCH CLM Supplement.pdf\n(This is a demonstration; in production, this would trigger an actual file transfer.)");
-}
-
-// SCROLL TO HELPERS
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
-function scrollToBlock(index) {
-  const blocks = document.querySelectorAll('.block');
-  if (blocks[index]) {
-    blocks[index].scrollIntoView({ behavior: 'smooth' });
-  }
+  alert("Downloading: RINVOQ RA SELECT-SWITCH CLM Supplement.pdf");
 }
 
 // EXPORT TO GLOBAL
@@ -253,6 +301,8 @@ window.goNextQ = goNextQ;
 window.completeQuiz = completeQuiz;
 window.makeDecision = makeDecision;
 window.activateMarker = activateMarker;
+window.activateMoAStep = activateMoAStep;
 window.downloadPDF = downloadPDF;
-window.scrollToSection = scrollToSection;
-window.scrollToBlock = scrollToBlock;
+window.goToSlide = goToSlide;
+window.nextSlide = nextSlide;
+window.prevSlide = prevSlide;
